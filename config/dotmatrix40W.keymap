@@ -150,6 +150,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp B>, <&kp Q>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -158,6 +159,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp L>, <&kp W>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -166,6 +168,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp D>, <&kp E>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -174,6 +177,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp W>, <&kp R>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -182,6 +186,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp Z>, <&kp T>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -190,6 +195,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp SQT>, <&kp Y>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -198,6 +204,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp F>, <&kp U>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -206,6 +213,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp O>, <&kp I>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -214,6 +222,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp U>, <&kp O>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -222,6 +231,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp J>, <&kp P>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -230,6 +240,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp N>, <&kp A>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -238,6 +249,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp R>, <&kp S>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -246,6 +258,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp T>, <&kp D>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -254,6 +267,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp S>, <&kp F>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -262,6 +276,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp Y>, <&kp H>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -270,6 +285,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp H>, <&kp J>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -278,6 +294,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp A>, <&kp K>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -286,6 +303,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp E>, <&kp L>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -294,6 +312,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp I>, <&kp SEMI>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -302,6 +321,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp Q>, <&kp Z>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -310,6 +330,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp M>, <&kp C>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -318,6 +339,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp C>, <&kp V>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -326,6 +348,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp V>, <&kp B>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -334,6 +357,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp K>, <&kp N>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -342,6 +366,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp P>, <&kp M>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -350,6 +375,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp ESC>, <&kp LALT>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -358,6 +384,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp KP_N1>, <&kp N1>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -366,6 +393,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp KP_N2>, <&kp N2>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -374,6 +402,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp KP_N3>, <&kp N3>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -382,6 +411,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp KP_N4>, <&kp N4>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -390,6 +420,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp KP_N5>, <&kp N5>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -398,6 +429,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp KP_N6>, <&kp N6>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -406,6 +438,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp KP_N7>, <&kp N7>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -414,6 +447,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp KP_N8>, <&kp N8>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -422,6 +456,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp KP_N9>, <&kp N9>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -430,6 +465,7 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp KP_N0>, <&kp N0>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
             keep-mods = <(MOD_LGUI|MOD_RGUI)>;
         };
@@ -560,10 +596,10 @@
             // 親指: ⌘QWERTY | ⌘(タップEnter) | cons. | 英数 || かな | Space/NUM | SYM | ⌘QWERTY
 
             bindings = <
-&kp ESCAPE  &kp X      &kp W        &kp K                 &kp R             &kp F    &kp FSLH  &kp U              &kp O     &kp Y      &kp MINUS       &kp BACKSPACE
-&kp TAB     &kp H      &kp S        &kp T                 &kp N             &kp RET  &kp BSPC  &kp A              &kp E     &kp I      &ja_nn          &kp ENTER
-&kp LSHFT   &kp LSHFT  &kp LCTRL    &kp LALT              &cmd_en           &kp V    &kp K     &cmd_en            &kp LALT  &kp LCTRL  &kp UP_ARROW    &kp RSHFT
-&mo 6       &mo 2      &cmd_en      &cmd_ret 0 RET        &mo 1                                &th 4 SPACE        &mo 5     &kp LEFT   &kp DOWN_ARROW  &kp RIGHT
+&kp ESCAPE  &kp X      &kp W      &kp K           &kp R    &kp F    &kp FSLH  &kp U        &kp O     &kp Y      &kp MINUS       &kp BACKSPACE
+&kp TAB     &kp H      &kp S      &kp T           &kp N    &kp RET  &kp BSPC  &kp A        &kp E     &kp I      &ja_nn          &kp ENTER
+&kp LSHFT   &kp LSHFT  &kp LCTRL  &kp LALT        &cmd_en  &kp V    &kp K     &cmd_en      &kp LALT  &kp LCTRL  &kp UP_ARROW    &kp RSHFT
+&mo 6       &mo 2      &kp GLOBE  &cmd_ret 0 RET  &mo 1                       &th 4 SPACE  &mo 5     &kp LEFT   &kp DOWN_ARROW  &kp RIGHT
             >;
 
             sensor-bindings = <&encoder_scroll_v>;
@@ -593,10 +629,10 @@
             // ⌘中のCtrl=左下から2番目、Opt=Escの位置、Shift=両端の下段
 
             bindings = <
-&esc_opt        &b_q            &l_w            &d_e            &w_r            &z_t            &sqt_y          &f_u            &o_i            &u_o            &j_p            &trans
-&trans          &n_a            &r_s            &t_d            &s_f            &kp G           &y_h            &h_j            &a_k            &e_l            &i_semi         &trans
-&trans          &q_z            &kp X           &m_c            &c_v            &v_b            &k_n            &p_m            &kp COMMA       &kp DOT         &kp FSLH        &trans
-&trans          &kp LCTRL       &kp LGUI        &tm LGUI RET    &tm LSHFT BSPC                                  &trans          &trans          &trans          &trans          &trans
+&esc_opt  &b_q       &l_w    &d_e          &w_r            &z_t   &sqt_y  &f_u    &o_i       &u_o     &j_p      &trans
+&trans    &n_a       &r_s    &t_d          &s_f            &kp G  &y_h    &h_j    &a_k       &e_l     &i_semi   &trans
+&trans    &q_z       &kp X   &m_c          &c_v            &v_b   &k_n    &p_m    &kp COMMA  &kp DOT  &kp FSLH  &trans
+&trans    &kp LCTRL  &trans  &tm LGUI RET  &tm LSHFT BSPC                 &trans  &trans     &trans   &trans    &trans
             >;
 
             sensor-bindings = <&encoder_scroll_v>;
@@ -627,10 +663,10 @@
             // . , | _ ! ? : ;
 
             bindings = <
-&trans  &num_1     &num_2     &num_3            &num_4     &num_5     &num_6     &num_7       &num_8        &num_9           &num_0         &none
-&trans  &kp TILDE  &kp LT     &kp EQUAL         &kp GT     &kp PRCNT  &kp CARET  &kp KP_PLUS  &kp KP_MINUS  &kp KP_MULTIPLY  &kp KP_DIVIDE  &none
-&trans  &trans     &kp DOT    &kp COMMA         &trans     &none      &kp UNDER  &kp EXCL     &kp QMARK     &kp COLON        &kp SEMI       &none
-&trans  &trans     &trans     &kp LEFT_COMMAND  &kp SPACE                        &to 3        &trans        &kp LGUI         &trans         &trans
+&trans  &num_1     &num_2   &num_3            &num_4     &num_5     &num_6     &num_7       &num_8        &num_9           &num_0         &none
+&trans  &kp TILDE  &kp LT   &kp EQUAL         &kp GT     &kp PRCNT  &kp CARET  &kp KP_PLUS  &kp KP_MINUS  &kp KP_MULTIPLY  &kp KP_DIVIDE  &none
+&trans  &trans     &kp DOT  &kp COMMA         &trans     &none      &kp UNDER  &kp EXCL     &kp QMARK     &kp COLON        &kp SEMI       &none
+&trans  &trans     &trans   &kp LEFT_COMMAND  &kp SPACE                        &to 3        &trans        &kp LGUI         &trans         &trans
             >;
 
             sensor-bindings = <&encoder_scroll_h>;
@@ -645,10 +681,10 @@
             // - - クリック マウス左 マウス下 マウス右 / 左親指: 左クリック 右クリック
 
             bindings = <
-&trans  &kp HASH           &kp LBKT           &kp DQT           &kp RBKT  &kp LS(BACKSLASH)  &kp BSLH  &kp LBRC  &kp UP     &kp RBRC        &none           &trans
-&trans  &kp AT             &kp LPAR           &kp SQT           &kp RPAR  &kp AMPS           &kp DLLR  &kp LEFT  &kp DOWN   &kp RIGHT       &mmv MOVE_UP    &trans
-&trans  &es (LSHFT) LG(Z)  &es (LCTRL) LG(X)  &el (LALT) LG(C)  &trans    &none              &none     &none     &mkp LCLK  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT
-&trans  &trans             &trans             &trans            &trans                                 &none     &none      &none           &trans          &trans
+&trans  &kp HASH  &kp LBKT        &kp DQT  &kp RBKT         &kp LS(BACKSLASH)  &kp BSLH  &kp BACKSPACE  &kp UP     &kp DELETE      &none           &trans
+&trans  &kp AT    &kp LPAR        &kp SQT  &kp RPAR         &kp AMPS           &kp DLLR  &kp LEFT       &kp DOWN   &kp RIGHT       &mmv MOVE_UP    &trans
+&trans  &kp BSLH  &kp LEFT_BRACE  &trans   &kp RIGHT_BRACE  &none              &none     &none          &mkp LCLK  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT
+&trans  &trans    &trans          &trans   &trans                                        &none          &none      &none           &trans          &trans
             >;
 
             sensor-bindings = <&encoder_volume>;
