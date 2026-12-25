@@ -287,12 +287,13 @@
             display-name = "EN";
 
             // 英数入力 Graphite
+            // 親指はかなレイヤーと同じ。cons.の位置だけ タップ=BS、長押し=Shift
 
             bindings = <
 &trans  &kp B   &kp L   &kp D           &kp W                     &kp Z  &kp SQT  &kp F  &kp O        &kp U    &kp J     &trans
 &trans  &kp N   &kp R   &kp T           &kp S                     &kp G  &kp Y    &kp H  &kp A        &kp E    &kp I     &trans
 &trans  &kp Q   &kp X   &kp M           &kp C                     &kp V  &kp K    &kp P  &kp COMMA    &kp DOT  &kp FSLH  &trans
-&trans  &trans  &trans  &tm LSHFT BSPC  &tm LEFT_SHIFT BACKSPACE                  &kana  &th 5 SPACE  &mo 6    &trans    &trans
+&trans  &trans  &trans  &trans          &tm LEFT_SHIFT BACKSPACE                  &trans  &trans      &trans   &trans    &trans
             >;
 
             sensor-bindings = <&encoder_scroll_v>;
