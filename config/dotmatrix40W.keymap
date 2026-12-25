@@ -10,31 +10,9 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
 
-// JIS layout fixes for Japanese OS settings
-#define JP_DQUOTE       AT                // "
-#define JP_AMPERSAND    CARET             // &
-#define JP_QUOTE        AMPERSAND         // '
-#define JP_EQUAL        UNDER             // =
-#define JP_CARET        EQUAL             // ^
-#define JP_YEN          0x89              // ¥
-#define JP_PLUS         COLON             // +
-#define JP_TILDE        PLUS              // ~
-#define JP_PIPE         LS(0x89)          // |
-#define JP_AT           LEFT_BRACKET      // @
-#define JP_COLON        SINGLE_QUOTE      // :
-#define JP_ASTERISK     DOUBLE_QUOTES     // *
-#define JP_BACKQUOTE    LEFT_BRACE        // `
-#define JP_UNDERSCORE   LS(0x87)          // _
-#define JP_LBRACKET     RIGHT_BRACKET     // [
-#define JP_RBRACKET     BACKSLASH         // ]
-#define JP_LPAREN       ASTERISK          // (
-#define JP_RPAREN       LEFT_PARENTHESIS  // )
-#define JP_LBRACE       RIGHT_BRACE       // {
-#define JP_RBRACE       PIPE              // }
-#define JP_KANA         LANGUAGE_1        // Kana
-#define JP_EISU         LANGUAGE_2        // Eisu
-#define JP_HANZEN       GRAVE             // Han/Zen
-#define JP_BSLH         INT1              // Backslash
+// Corne v4 combos v6 を dotmatrix40 Wireless に移したキーマップ
+// 記号は Mac 側のキーボード種類が JIS の前提。Keymap Editor では US 配列の記号名で表示される
+// (例: L3 の [ は ] と表示される)。各レイヤーのコメントが実際に出る文字。
 
 // Custom scroll values to ensure a single encoder click produces enough velocity
 
@@ -97,124 +75,114 @@
             bindings = <&kp LG(LS(Z))>, <&kp LG(Z)>;
         };
 
-        mo2: mo2 {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp N2>, <&kp JP_DQUOTE>;
-
-            mods = <(MOD_LSFT|MOD_RSFT)>;
+        // 親指キー: タップ=1つ目のキー、長押し=修飾/レイヤー
+        // quick-tap: 直後にもう一度押し続けるとキーリピート
+        tm: thumb_mod {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <200>;
+            bindings = <&kp>, <&kp>;
         };
 
-        mo6: mo6 {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp N6>, <&kp JP_AMPERSAND>;
-
-            mods = <(MOD_LSFT|MOD_RSFT)>;
+        th: thumb_layer {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <200>;
+            bindings = <&mo>, <&kp>;
         };
 
-        mo7: mo7 {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp N7>, <&kp JP_QUOTE>;
-
-            mods = <(MOD_LSFT|MOD_RSFT)>;
+        // タップ=Enter、長押し=⌘ + QWERTYレイヤー(1つ目の引数は使わない)
+        cmd_ret: cmd_ret {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <200>;
+            bindings = <&cmd_qwerty>, <&kp>;
         };
 
-        mo8: mo8 {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp N8>, <&kp JP_LPAREN>;
+        // 下段の修飾キー: 高速入力中は必ず文字になる
+        pm: pinky_mod {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <125>;
+            bindings = <&kp>, <&kp>;
+        };
+    };
 
-            mods = <(MOD_LSFT|MOD_RSFT)>;
+    macros {
+        // 英数/かな: 入力ソースとキーボードのレイヤーを同時に切り替える
+        eisu: eisu {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&macro_tap &kp LANG2 &to 2>;
         };
 
-        mo9: mo9 {
-            compatible = "zmk,behavior-mod-morph";
+        kana: kana {
+            compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp N9>, <&kp JP_RPAREN>;
-
-            mods = <(MOD_LSFT|MOD_RSFT)>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&macro_tap &kp LANG1 &to 0>;
         };
 
-        mo0: mo0 {
-            compatible = "zmk,behavior-mod-morph";
+        ja_nn: ja_nn {
+            compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp N0>, <&none>;
-
-            mods = <(MOD_LSFT|MOD_RSFT)>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_tap &kp N &kp N>;
         };
 
-        moA: moA {
-            compatible = "zmk,behavior-mod-morph";
+        cmd_qwerty: cmd_qwerty {
+            compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp MINUS>, <&kp JP_EQUAL>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings
+                = <&macro_press &kp LGUI &mo 3>
+                , <&macro_pause_for_release>
+                , <&macro_release &mo 3 &kp LGUI>
+                ;
+        };
+    };
 
-            mods = <(MOD_LSFT|MOD_RSFT)>;
+    // キー位置
+    //  0  1  2  3  4  5 |  6  7  8  9 10 11
+    // 12 13 14 15 16 17 | 18 19 20 21 22 23
+    // 24 25 26 27 28 29 | 30 31 32 33 34 35
+    // 36 37 38 39   40  |   41 42 43 44 45
+    combos {
+        compatible = "zmk,combos";
+
+        combo_esc {
+            timeout-ms = <40>;
+            require-prior-idle-ms = <125>;
+            key-positions = <1 2>;
+            bindings = <&kp ESC>;
         };
 
-        moB: moB {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp JP_CARET>, <&kp JP_TILDE>;
-
-            mods = <(MOD_LSFT|MOD_RSFT)>;
+        combo_tab {
+            timeout-ms = <40>;
+            require-prior-idle-ms = <125>;
+            key-positions = <13 14>;
+            bindings = <&kp TAB>;
         };
 
-        moC: moC {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp INT3>, <&kp JP_PIPE>;
-
-            mods = <(MOD_LSFT|MOD_RSFT)>;
-        };
-
-        moD: moD {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp JP_AT>, <&kp JP_BACKQUOTE>;
-
-            mods = <(MOD_LSFT|MOD_RSFT)>;
-        };
-
-        moE: moE {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp JP_LBRACKET>, <&kp JP_LBRACE>;
-
-            mods = <(MOD_LSFT|MOD_RSFT)>;
-        };
-
-        moF: moF {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp SEMI>, <&kp KP_PLUS>;
-
-            mods = <(MOD_LSFT|MOD_RSFT)>;
-        };
-
-        moG: moG {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp JP_COLON>, <&kp JP_ASTERISK>;
-
-            mods = <(MOD_LSFT|MOD_RSFT)>;
-        };
-
-        moH: moH {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp JP_RBRACKET>, <&kp TILDE2>;
-
-            mods = <(MOD_LSFT|MOD_RSFT)>;
-        };
-
-        moI: moI {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp JP_BSLH>, <&kp JP_UNDERSCORE>;
-
-            mods = <(MOD_LSFT|MOD_RSFT)>;
+        combo_shift_tab {
+            timeout-ms = <40>;
+            require-prior-idle-ms = <125>;
+            key-positions = <25 26>;
+            bindings = <&kp LS(TAB)>;
         };
     };
 
@@ -222,72 +190,111 @@
         compatible = "zmk,keymap";
 
         layer_0 {
-            // -------------------------------------------------------------------------------------------------
-            // | - / = |   Q   |   W   |   E   |   R   |   T   |   Y   |   U   |   I   |   O   |   P   | BSPC  |
-            // |  TAB  |   A   |   S   |   D   |   F   |   G   |   H   |   J   |   K   |   L   | ; / + | : / * |
-            // | SHIFT |   Z   |   X   |   C   |   V   |   B   |   N   |   M   | , / < | . / > |  UP   | / / ? |
-            // |  L1   | CTRL  |  ALT  | EISU  |     SPACE     |     ENTER     | KANA  | LEFT  | DOWN  | RIGHT |
-            // -------------------------------------------------------------------------------------------------
+            display-name = "JA";
+            // かな入力(v6の白)
+            // x w k r f | ・ u o y ー
+            // h s t n Enter | BS a e i ん(nn)
+            // Shift Ctrl Opt - - | - - - - Shift
+            // 左下=SYS / ⌘・Enter / cons. / 英数 | かな / Space・L2 / L3
             bindings = <
-            &moA        &kp Q      &kp W     &kp E      &kp R   &kp T  &kp Y  &kp U  &kp I      &kp O     &kp P     &kp BSPC
-            &kp TAB     &kp A      &kp S     &kp D      &kp F   &kp G  &kp H  &kp J  &kp K      &kp L     &moF      &moG
-            &kp LSHIFT  &kp Z      &kp X     &kp C      &kp V   &kp B  &kp N  &kp M  &kp COMMA  &kp DOT   &kp UP    &kp FSLH
-            &mo 1       &kp LCTRL  &kp LALT  &kp LANG2  &kp SPACE           &kp RET  &kp LANG1  &kp LEFT  &kp DOWN  &kp RIGHT
+            &none           &kp X           &kp W           &kp K           &kp R           &kp F           &kp FSLH        &kp U           &kp O           &kp Y           &kp MINUS       &none
+            &none           &kp H           &kp S           &kp T           &kp N           &kp RET         &kp BSPC        &kp A           &kp E           &kp I           &ja_nn          &none
+            &none           &kp LSHFT       &kp LCTRL       &kp LALT        &none           &none           &none           &none           &none           &none           &kp RSHFT       &none
+            &mo 6           &none           &cmd_ret 0 RET  &mo 1           &eisu                                           &kana           &th 4 SPACE     &mo 5           &none           &none
             >;
 
             sensor-bindings = <&encoder_scroll_v>;
         };
 
         layer_1 {
-            // -------------------------------------------------------------------------------------------------
-            // |  ESC  |  F10  |  F11  |  F12  | ; / + |       |       | : / * |   +   | 7 / ' | 8 / ( | 9 / ) |
-            // |       |  F7   |  F8   |  F9   | [ / { |       |       | ] / } |   -   | 4 / $ | 5 / % | 6 / & |
-            // |       |  F4   |  F5   |  F6   | @ / ` | ^ / ~ | \ / _ | \ / | |   *   | 1 / ! | 2 / " | 3 / # |
-            // |       |  F1   |  F2   |  F3   |      L2       |      DEL      |   /   |   0   |   .   |   =   |
-            // -------------------------------------------------------------------------------------------------
+            display-name = "JA cons";
+            // cons.を押している間(v6の橙)
+            // - v g p - | - - - - -
+            // b z d m 。 | 、 - - - -
             bindings = <
-            &kp ESC  &kp F10  &kp F11  &kp F12  &moF  &none  &none  &moG  &kp KP_PLUS      &mo7    &mo8        &mo9
-            &trans   &kp F7   &kp F8   &kp F9   &moE  &none  &none  &moH  &kp KP_MINUS     &kp N4  &kp N5      &mo6
-            &trans   &kp F4   &kp F5   &kp F6   &moD  &moB   &moI   &moC  &kp KP_MULTIPLY  &kp N1  &mo2        &kp N3
-            &trans   &kp F1   &kp F2   &kp F3   &mo 2            &kp DEL  &kp KP_DIVIDE    &mo0    &kp KP_DOT  &kp KP_EQUAL
+            &none      &trans     &kp V      &kp G      &kp P      &trans     &trans     &trans     &trans     &trans     &trans     &none
+            &none      &kp B      &kp Z      &kp D      &kp M      &kp DOT    &kp COMMA  &trans     &trans     &trans     &trans     &none
+            &none      &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &none
+            &trans     &trans     &trans     &trans     &trans                           &trans     &trans     &trans     &trans     &trans
+            >;
+
+            sensor-bindings = <&encoder_scroll_v>;
+        };
+
+        layer_2 {
+            display-name = "EN";
+            // 英数入力 Graphite(v6の緑)
+            // b l d w z | ' f o u j
+            // n r t s g | y h a e i
+            // q x m c v | k p , . /  (q x m / は長押しで Shift Ctrl Opt Shift)
+            // cons.の位置 = タップBS・長押しShift
+            bindings = <
+            &none           &kp B           &kp L           &kp D           &kp W           &kp Z           &kp LS(N7)      &kp F           &kp O           &kp U           &kp J           &none
+            &none           &kp N           &kp R           &kp T           &kp S           &kp G           &kp Y           &kp H           &kp A           &kp E           &kp I           &none
+            &none           &pm LSHFT Q     &pm LCTRL X     &pm LALT M      &kp C           &kp V           &kp K           &kp P           &kp COMMA       &kp DOT         &pm RSHFT FSLH  &none
+            &mo 6           &none           &cmd_ret 0 RET  &tm LSHFT BSPC  &eisu                                           &kana           &th 4 SPACE     &mo 5           &none           &none
+            >;
+
+            sensor-bindings = <&encoder_scroll_v>;
+        };
+
+        layer_3 {
+            display-name = "QWERTY";
+            // ⌘を押している間だけQWERTY(ショートカット用)。右下の / は長押しでShift
+            bindings = <
+            &none           &kp Q           &kp W           &kp E           &kp R           &kp T           &kp Y           &kp U           &kp I           &kp O           &kp P           &none
+            &none           &kp A           &kp S           &kp D           &kp F           &kp G           &kp H           &kp J           &kp K           &kp L           &kp SEMI        &none
+            &none           &kp Z           &kp X           &kp C           &kp V           &kp B           &kp N           &kp M           &kp COMMA       &kp DOT         &pm RSHFT FSLH  &none
+            &trans          &trans          &trans          &kp LSHFT       &trans                                          &trans          &trans          &trans          &trans          &trans
+            >;
+
+            sensor-bindings = <&encoder_scroll_v>;
+        };
+
+        layer_4 {
+            display-name = "L2 num";
+            // Space長押し(v6の青)
+            // 1 2 3 4 5 | 6 7 8 9 0
+            // ~ < = > % | ^ + - * /
+            // Shift . , Space - | _ ! ? : ;
+            bindings = <
+            &none          &kp N1         &kp N2         &kp N3         &kp N4         &kp N5         &kp N6         &kp N7         &kp N8         &kp N9         &kp N0         &none
+            &none          &kp LS(EQUAL)  &kp LS(COMMA)  &kp LS(MINUS)  &kp LS(DOT)    &kp LS(N5)     &kp EQUAL      &kp LS(SEMI)   &kp MINUS      &kp LS(SQT)    &kp FSLH       &none
+            &none          &kp LSHFT      &kp DOT        &kp COMMA      &kp SPACE      &none          &kp INT1       &kp LS(N1)     &kp LS(FSLH)   &kp SQT        &kp SEMI       &none
+            &trans         &trans         &trans         &trans         &trans                                       &trans         &trans         &trans         &trans         &trans
             >;
 
             sensor-bindings = <&encoder_scroll_h>;
         };
 
-        layer_2 {
-            // -------------------------------------------------------------------------------------------------
-            // |       |       |       |       |       |       |       |       |       |       |       | BTCLR |
-            // |       |       |       |       |       |       |       |       |       |       |       |       |
-            // |       |       |       |       |       |       |       |       |       | BT 1  | BT 2  | BT 3  |
-            // |       |       |       |       |               |               |       | BT 0  |       |       |
-            // -------------------------------------------------------------------------------------------------
+        layer_5 {
+            display-name = "L3 sym";
+            // 右端の親指キー(v6の赤)
+            // # [ " ] ¥ | \ { ↑ } -
+            // @ ( ' ) & | $ ← ↓ → -
+            // Shift Ctrl Opt - - | - - - - Shift
             bindings = <
-            &none  &none  &none  &none  &none  &none  &none  &none  &none  &none         &none         &bt BT_CLR
-            &none  &none  &none  &none  &none  &none  &none  &none  &none  &none         &none         &none
-            &none  &none  &none  &none  &none  &none  &none  &none  &none  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3
-            &none  &none  &none  &none  &none                &none  &none  &bt BT_SEL 0  &none         &none
+            &none         &kp LS(N3)    &kp RBKT      &kp LS(N2)    &kp BSLH      &kp INT3      &kp LA(INT3)  &kp LS(RBKT)  &kp UP        &kp LS(BSLH)  &none         &none
+            &none         &kp LBKT      &kp LS(N8)    &kp LS(N7)    &kp LS(N9)    &kp LS(N6)    &kp LS(N4)    &kp LEFT      &kp DOWN      &kp RIGHT     &none         &none
+            &none         &kp LSHFT     &kp LCTRL     &kp LALT      &none         &none         &none         &none         &none         &none         &kp RSHFT     &none
+            &trans        &trans        &trans        &trans        &trans                                    &trans        &trans        &trans        &trans        &trans
+            >;
+
+            sensor-bindings = <&encoder_volume>;
+        };
+
+        layer_6 {
+            display-name = "SYS";
+            // 左下を押している間。Bluetooth用(v6にはないが無線に必要)
+            // 右上=BT_CLR, BT0-3=hjkl相当の位置, エンコーダ=LED明るさ
+            bindings = <
+            &none         &none         &none         &none         &none         &none         &none         &none         &none         &none         &none         &bt BT_CLR
+            &none         &none         &none         &none         &none         &none         &none         &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &none
+            &none         &none         &none         &none         &none         &none         &none         &none         &none         &none         &none         &none
+            &trans        &none         &none         &none         &none                                     &none         &none         &none         &none         &none
             >;
 
             sensor-bindings = <&encoder_backlight>;
-        };
-
-        layer_3 {
-            bindings = <
-        &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-        &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-        &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-        &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans
-            >;
-        };
-
-        layer_4 {
-            bindings = <
-        &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-        &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-        &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-        &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans
-            >;
         };
     };
 };
