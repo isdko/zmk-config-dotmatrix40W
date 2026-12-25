@@ -96,17 +96,6 @@
             bindings = <&mo>, <&kp>;
         };
 
-        // 長押し=⌘(レイヤーはそのまま)、タップ=Enter(1つ目の引数は使わない)
-
-        cmd_ret: cmd_ret {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "balanced";
-            tapping-term-ms = <100>;
-            quick-tap-ms = <150>;
-            bindings = <&cmd>, <&kp>;
-        };
-
         // ステノ層: 長押し=レイヤー、タップ=英数へ戻る(2つ目の引数は使わない)
 
         st_exit: st_exit {
@@ -186,7 +175,6 @@
             bindings = <&macro_tap>, <&kp N &kp N>;
         };
 
-        // ⌘(ベースレイヤーのまま)
         // ⌘ + QWERTYレイヤー
 
         cmd_qwerty: cmd_qwerty {
@@ -247,25 +235,15 @@
         kana {
             bindings = <&kana>;
             key-positions = <21 22>;
+            layers = <0 2>;
+            require-prior-idle-ms = <125>;
         };
 
         eisu {
             bindings = <&eisu>;
             key-positions = <13 14>;
-        };
-    };
-
-    conditional_layers {
-        compatible = "zmk,conditional-layers";
-
-        cmd_num {
-            if-layers = <4 5>;
-            then-layer = <7>;
-        };
-
-        cmd_qwerty_num {
-            if-layers = <4 5>;
-            then-layer = <7>;
+            layers = <0 2>;
+            require-prior-idle-ms = <125>;
         };
     };
 
@@ -363,7 +341,7 @@
 &trans  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_N7    &kp KP_N8     &kp KP_N9        &kp KP_N0      &none
 &trans  &kp TILDE  &kp LT     &kp EQUAL  &kp GT     &kp PRCNT  &kp CARET  &kp KP_PLUS  &kp KP_MINUS  &kp KP_MULTIPLY  &kp KP_DIVIDE  &none
 &trans  &trans     &kp DOT    &kp COMMA  &trans     &none      &kp UNDER  &kp EXCL     &kp QMARK     &kp COLON        &kp SEMI       &none
-&trans  &trans     &cmd       &trans     &kp SPACE                        &to 3        &trans        &cmd             &trans         &trans
+&trans  &trans     &kp LGUI  &trans     &kp SPACE                        &to 3        &trans        &kp LGUI        &trans         &trans
             >;
 
             sensor-bindings = <&encoder_scroll_h>;
