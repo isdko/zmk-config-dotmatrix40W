@@ -9,10 +9,10 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
+#include <dt-bindings/zmk/hid-io/plover_hid.h>
 
-// Corne v4 combos v6 を dotmatrix40 Wireless に移したキーマップ
-// 記号は Mac 側のキーボード種類が JIS の前提。Keymap Editor では US 配列の記号名で表示される
-// (例: L3 の [ は ] と表示される)。各レイヤーのコメントが実際に出る文字。
+// Corne の Vial 設定(1215_mato_graphite_steno.vil)を dotmatrix40 Wireless に移したキーマップ
+// 記号は US(ANSI)配列のコード。Mac 側のキーボードの種類も ANSI にすること。
 
 // Custom scroll values to ensure a single encoder click produces enough velocity
 
@@ -75,50 +75,72 @@
             bindings = <&kp LG(LS(Z))>, <&kp LG(Z)>;
         };
 
-        // 親指キー: タップ=1つ目のキー、長押し=修飾/レイヤー
-        // quick-tap: 直後にもう一度押し続けるとキーリピート
+        // 親指: 長押し=修飾キー、タップ=2つ目のキー
         tm: thumb_mod {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
-            tapping-term-ms = <200>;
-            quick-tap-ms = <200>;
+            tapping-term-ms = <100>;
+            quick-tap-ms = <150>;
             bindings = <&kp>, <&kp>;
         };
 
+        // 親指: 長押し=レイヤー、タップ=2つ目のキー
         th: thumb_layer {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
-            tapping-term-ms = <200>;
-            quick-tap-ms = <200>;
+            tapping-term-ms = <150>;
+            quick-tap-ms = <150>;
             bindings = <&mo>, <&kp>;
         };
 
-        // タップ=Enter、長押し=⌘ + QWERTYレイヤー(1つ目の引数は使わない)
+        // 長押し=⌘(レイヤーはそのまま)、タップ=Enter(1つ目の引数は使わない)
         cmd_ret: cmd_ret {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
-            tapping-term-ms = <200>;
-            quick-tap-ms = <200>;
-            bindings = <&cmd_qwerty>, <&kp>;
+            tapping-term-ms = <100>;
+            quick-tap-ms = <150>;
+            bindings = <&cmd>, <&kp>;
         };
 
-        // 下段の修飾キー: 高速入力中は必ず文字になる
-        pm: pinky_mod {
+        // ステノ層: 長押し=レイヤー、タップ=英数へ戻る(2つ目の引数は使わない)
+        st_exit: st_exit {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <100>;
+            bindings = <&mo>, <&eisu>;
+        };
+
+        // 編集ショートカット: 長押し=修飾キー、タップ=⌘Zなど
+        es: edit_short {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <100>;
+            bindings = <&kp>, <&kp>;
+        };
+
+        // 同上(⌘C用、判定200ms)
+        el: edit_long {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
-            quick-tap-ms = <175>;
-            require-prior-idle-ms = <125>;
             bindings = <&kp>, <&kp>;
+        };
+
+        // ステノキー(Plover HID)
+        plv: plover_hid {
+            compatible = "zmk,behavior-plover-hid";
+            #binding-cells = <1>;
         };
     };
 
     macros {
-        // 英数/かな: 入力ソースとキーボードのレイヤーを同時に切り替える
+        // 入力ソースとレイヤーを同時に切り替える
         eisu: eisu {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -127,6 +149,7 @@
             bindings = <&macro_tap &kp LANG2 &to 2>;
         };
 
+        // かなへ
         kana: kana {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -135,6 +158,16 @@
             bindings = <&macro_tap &kp LANG1 &to 0>;
         };
 
+        // ステノへ
+        steno: steno {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&macro_tap &kp LANG1 &to 3>;
+        };
+
+        // ん
         ja_nn: ja_nn {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -143,16 +176,22 @@
             bindings = <&macro_tap &kp N &kp N>;
         };
 
+        // ⌘(ベースレイヤーのまま)
+        cmd: cmd {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &kp LGUI &mo 4>, <&macro_pause_for_release>, <&macro_release &mo 4 &kp LGUI>;
+        };
+
+        // ⌘ + QWERTYレイヤー
         cmd_qwerty: cmd_qwerty {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <0>;
             tap-ms = <0>;
-            bindings
-                = <&macro_press &kp LGUI &mo 3>
-                , <&macro_pause_for_release>
-                , <&macro_release &mo 3 &kp LGUI>
-                ;
+            bindings = <&macro_press &kp LGUI &mo 5>, <&macro_pause_for_release>, <&macro_release &mo 5 &kp LGUI>;
         };
     };
 
@@ -165,24 +204,49 @@
         compatible = "zmk,combos";
 
         combo_esc {
-            timeout-ms = <40>;
+            timeout-ms = <50>;
             require-prior-idle-ms = <125>;
-            key-positions = <1 2>;
+            key-positions = <3 4>;
             bindings = <&kp ESC>;
+            layers = <0 2 4 5>;
         };
 
         combo_tab {
-            timeout-ms = <40>;
+            timeout-ms = <50>;
             require-prior-idle-ms = <125>;
-            key-positions = <13 14>;
+            key-positions = <15 16>;
             bindings = <&kp TAB>;
+            layers = <0 2 4 5>;
         };
 
         combo_shift_tab {
-            timeout-ms = <40>;
+            timeout-ms = <50>;
             require-prior-idle-ms = <125>;
-            key-positions = <25 26>;
+            key-positions = <13 14>;
             bindings = <&kp LS(TAB)>;
+            layers = <0 2 4 5>;
+        };
+
+        combo_steno {
+            timeout-ms = <50>;
+            require-prior-idle-ms = <125>;
+            key-positions = <29 30>;
+            bindings = <&steno>;
+            layers = <0 2>;
+        };
+    };
+
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        cmd_num {
+            if-layers = <4 6>;
+            then-layer = <8>;
+        };
+
+        cmd_qwerty_num {
+            if-layers = <5 6>;
+            then-layer = <8>;
         };
     };
 
@@ -191,16 +255,15 @@
 
         layer_0 {
             display-name = "JA";
-            // かな入力(v6の白)
-            // x w k r f | ・ u o y ー
-            // h s t n Enter | BS a e i ん(nn)
-            // Shift Ctrl Opt - - | - - - - Shift
-            // 左下=SYS / ⌘・Enter / cons. / 英数 | かな / Space・L2 / L3
+            // かな入力。左から2つ目の列が小指
+            // 下段左: タップ=⌘Z ⌘X ⌘C ⌘V、長押し=Shift Ctrl Opt
+            // 両端の列(上から)=Opt Ctrl Shift。右下の角=スクリーンショット(⌃⇧⌘4)、左下の角=SYS
+            // 親指: ⌘QWERTY | ⌘(タップEnter) | cons. | 英数 || かな | Space/NUM | SYM | ⌘QWERTY
             bindings = <
-            &none           &kp X           &kp W           &kp K           &kp R           &kp F           &kp FSLH        &kp U           &kp O           &kp Y           &kp MINUS       &none
-            &none           &kp H           &kp S           &kp T           &kp N           &kp RET         &kp BSPC        &kp A           &kp E           &kp I           &ja_nn          &none
-            &none           &kp LSHFT       &kp LCTRL       &kp LALT        &none           &none           &none           &none           &none           &none           &kp RSHFT       &none
-            &mo 6           &none           &cmd_ret 0 RET  &mo 1           &eisu                                           &kana           &th 4 SPACE     &mo 5           &none           &none
+            &kp LALT            &kp X               &kp W               &kp K               &kp R               &kp F               &kp FSLH            &kp U               &kp O               &kp Y               &kp MINUS           &kp RALT
+            &kp LCTRL           &kp H               &kp S               &kp T               &kp N               &kp RET             &kp BSPC            &kp A               &kp E               &kp I               &ja_nn              &kp RCTRL
+            &kp LSHFT           &es LSHFT LG(Z)     &es LCTRL LG(X)     &el LALT LG(C)      &kp LG(V)           &kp V               &kp K               &none               &kp LALT            &kp LCTRL           &kp LSHFT           &kp RSHFT
+            &mo 9               &cmd_qwerty         &cmd_ret 0 RET      &mo 1               &eisu                                                       &kp LANG1           &th 6 SPACE         &mo 7               &cmd_qwerty         &kp LG(LS(LC(N4)))
             >;
 
             sensor-bindings = <&encoder_scroll_v>;
@@ -208,13 +271,11 @@
 
         layer_1 {
             display-name = "JA cons";
-            // cons.を押している間(v6の橙)
-            // - v g p - | - - - - -
-            // b z d m 。 | 、 - - - -
+            // cons.を押している間
             bindings = <
-            &none      &trans     &kp V      &kp G      &kp P      &trans     &trans     &trans     &trans     &trans     &trans     &none
-            &none      &kp B      &kp Z      &kp D      &kp M      &kp DOT    &kp COMMA  &trans     &trans     &trans     &trans     &none
-            &none      &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &none
+            &trans     &trans     &kp V      &kp G      &kp P      &trans     &trans     &trans     &trans     &trans     &trans     &trans
+            &trans     &kp B      &kp Z      &kp D      &kp M      &kp DOT    &kp COMMA  &trans     &trans     &trans     &trans     &trans
+            &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans
             &trans     &trans     &trans     &trans     &trans                           &trans     &trans     &trans     &trans     &trans
             >;
 
@@ -223,70 +284,107 @@
 
         layer_2 {
             display-name = "EN";
-            // 英数入力 Graphite(v6の緑)
-            // b l d w z | ' f o u j
-            // n r t s g | y h a e i
-            // q x m c v | k p , . /  (q x m / は長押しで Shift Ctrl Opt Shift)
-            // cons.の位置 = タップBS・長押しShift
+            // 英数入力 Graphite
             bindings = <
-            &none           &kp B           &kp L           &kp D           &kp W           &kp Z           &kp LS(N7)      &kp F           &kp O           &kp U           &kp J           &none
-            &none           &kp N           &kp R           &kp T           &kp S           &kp G           &kp Y           &kp H           &kp A           &kp E           &kp I           &none
-            &none           &pm LSHFT Q     &pm LCTRL X     &pm LALT M      &kp C           &kp V           &kp K           &kp P           &kp COMMA       &kp DOT         &pm RSHFT FSLH  &none
-            &mo 6           &none           &cmd_ret 0 RET  &tm LSHFT BSPC  &eisu                                           &kana           &th 4 SPACE     &mo 5           &none           &none
+            &trans          &kp B           &kp L           &kp D           &kp W           &kp Z           &kp SQT         &kp F           &kp O           &kp U           &kp J           &trans
+            &trans          &kp N           &kp R           &kp T           &kp S           &kp G           &kp Y           &kp H           &kp A           &kp E           &kp I           &trans
+            &trans          &kp Q           &kp X           &kp M           &kp C           &kp V           &kp K           &kp P           &kp COMMA       &kp DOT         &kp FSLH        &trans
+            &trans          &trans          &trans          &tm LSHFT BSPC  &none                                           &kana           &th 6 SPACE     &mo 7           &trans          &trans
             >;
 
             sensor-bindings = <&encoder_scroll_v>;
         };
 
         layer_3 {
-            display-name = "QWERTY";
-            // ⌘を押している間だけQWERTY(ショートカット用)。右下の / は長押しでShift
+            display-name = "STENO";
+            // Plover HID。S T P H * | * F P L T D / S K W R * | * R B G S Z / A O | E U
+            // 左親指の内側: タップ=英数へ戻る、長押し=NUM
             bindings = <
-            &none           &kp Q           &kp W           &kp E           &kp R           &kp T           &kp Y           &kp U           &kp I           &kp O           &kp P           &none
-            &none           &kp A           &kp S           &kp D           &kp F           &kp G           &kp H           &kp J           &kp K           &kp L           &kp SEMI        &none
-            &none           &kp Z           &kp X           &kp C           &kp V           &kp B           &kp N           &kp M           &kp COMMA       &kp DOT         &pm RSHFT FSLH  &none
-            &trans          &trans          &trans          &kp LSHFT       &trans                                          &trans          &trans          &trans          &trans          &trans
+            &kp ESC          &plv PLV_SL      &plv PLV_TL      &plv PLV_PL      &plv PLV_HL      &plv PLV_ST      &plv PLV_ST3     &plv PLV_FR      &plv PLV_PR      &plv PLV_LR      &plv PLV_TR      &plv PLV_DR
+            &kp TAB          &plv PLV_SL2     &plv PLV_KL      &plv PLV_WL      &plv PLV_RL      &plv PLV_ST2     &plv PLV_ST4     &plv PLV_RR      &plv PLV_BR      &plv PLV_GR      &plv PLV_SR      &plv PLV_ZR
+            &kp LSHFT        &es LSHFT LG(Z)  &es LCTRL LG(X)  &el LALT LG(C)   &kp LG(V)        &none            &kp LANG1        &none            &none            &none            &none            &none
+            &trans           &none            &plv PLV_A       &plv PLV_O       &st_exit 6 0                                       &th 7 BSPC       &plv PLV_E       &plv PLV_U       &none            &none
             >;
 
             sensor-bindings = <&encoder_scroll_v>;
         };
 
         layer_4 {
-            display-name = "L2 num";
-            // Space長押し(v6の青)
+            display-name = "CMD";
+            // 左親指の⌘を押している間。文字は今のレイヤー(かな/英数)のまま
+            // 両端の列=Opt Ctrl Shift、親指の内側=BS | Tab、右下=Enter Esc
+            // 上段2文字目は⌘W(.vilのkey override)
+            bindings = <
+            &kp LALT   &trans     &kp W      &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &kp RALT
+            &kp LCTRL  &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &kp RCTRL
+            &kp LSHFT  &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &kp RSHFT
+            &trans     &trans     &trans     &trans     &kp BSPC                         &kp TAB    &trans     &trans     &kp RET    &kp ESC
+            >;
+
+            sensor-bindings = <&encoder_scroll_v>;
+        };
+
+        layer_5 {
+            display-name = "CMD QWERTY";
+            // ⌘QWERTYキーを押している間。両端の列と親指の内側は CMD と同じ
+            bindings = <
+            &kp LALT   &kp Q      &kp W      &kp E      &kp R      &kp T      &kp Y      &kp U      &kp I      &kp O      &kp P      &kp RALT
+            &kp LCTRL  &kp A      &kp S      &kp D      &kp F      &kp G      &kp H      &kp J      &kp K      &kp L      &kp SEMI   &kp RCTRL
+            &kp LSHFT  &kp Z      &kp X      &kp C      &kp V      &kp B      &kp N      &kp M      &kp COMMA  &kp DOT    &kp FSLH   &kp RSHFT
+            &trans     &trans     &trans     &kp LSHFT  &kp BSPC                         &kp TAB    &trans     &trans     &kp RET    &kp ESC
+            >;
+
+            sensor-bindings = <&encoder_scroll_v>;
+        };
+
+        layer_6 {
+            display-name = "NUM";
+            // Space長押し。数字はテンキーのコード(かな入力中も半角)
             // 1 2 3 4 5 | 6 7 8 9 0
             // ~ < = > % | ^ + - * /
-            // Shift . , Space - | _ ! ? : ;
+            // . , | _ ! ? : ;
             bindings = <
-            &none          &kp N1         &kp N2         &kp N3         &kp N4         &kp N5         &kp N6         &kp N7         &kp N8         &kp N9         &kp N0         &none
-            &none          &kp LS(EQUAL)  &kp LS(COMMA)  &kp LS(MINUS)  &kp LS(DOT)    &kp LS(N5)     &kp EQUAL      &kp LS(SEMI)   &kp MINUS      &kp LS(SQT)    &kp FSLH       &none
-            &none          &kp LSHFT      &kp DOT        &kp COMMA      &kp SPACE      &none          &kp INT1       &kp LS(N1)     &kp LS(FSLH)   &kp SQT        &kp SEMI       &none
-            &trans         &trans         &trans         &trans         &trans                                       &trans         &trans         &trans         &trans         &trans
+            &trans           &kp KP_N1        &kp KP_N2        &kp KP_N3        &kp KP_N4        &kp KP_N5        &kp KP_N6        &kp KP_N7        &kp KP_N8        &kp KP_N9        &kp KP_N0        &none
+            &trans           &kp TILDE        &kp LT           &kp EQUAL        &kp GT           &kp PRCNT        &kp CARET        &kp KP_PLUS      &kp KP_MINUS     &kp KP_MULTIPLY  &kp KP_DIVIDE    &none
+            &trans           &trans           &kp DOT          &kp COMMA        &trans           &none            &kp UNDER        &kp EXCL         &kp QMARK        &kp COLON        &kp SEMI         &none
+            &trans           &trans           &cmd             &trans           &kp SPACE                                          &to 3            &trans           &cmd             &trans           &trans
             >;
 
             sensor-bindings = <&encoder_scroll_h>;
         };
 
-        layer_5 {
-            display-name = "L3 sym";
-            // 右端の親指キー(v6の赤)
-            // # [ " ] ¥ | \ { ↑ } -
-            // @ ( ' ) & | $ ← ↓ → -
-            // Shift Ctrl Opt - - | - - - - Shift
+        layer_7 {
+            display-name = "SYM";
+            // 右の親指キー長押し
+            // # [ " ] - | \ { ↑ } - ホイール上
+            // @ ( ' ) & | $ ← ↓ → マウス上 ホイール下
+            // - - クリック マウス左 マウス下 マウス右 / 左親指: 左クリック 右クリック
             bindings = <
-            &none         &kp LS(N3)    &kp RBKT      &kp LS(N2)    &kp BSLH      &kp INT3      &kp LA(INT3)  &kp LS(RBKT)  &kp UP        &kp LS(BSLH)  &none         &none
-            &none         &kp LBKT      &kp LS(N8)    &kp LS(N7)    &kp LS(N9)    &kp LS(N6)    &kp LS(N4)    &kp LEFT      &kp DOWN      &kp RIGHT     &none         &none
-            &none         &kp LSHFT     &kp LCTRL     &kp LALT      &none         &none         &none         &none         &none         &none         &kp RSHFT     &none
-            &trans        &trans        &trans        &trans        &trans                                    &trans        &trans        &trans        &trans        &trans
+            &trans           &kp HASH         &kp LBKT         &kp DQT          &kp RBKT         &none            &kp BSLH         &kp LBRC         &kp UP           &kp RBRC         &none            &msc SCRL_UP
+            &trans           &kp AT           &kp LPAR         &kp SQT          &kp RPAR         &kp AMPS         &kp DLLR         &kp LEFT         &kp DOWN         &kp RIGHT        &mmv MOVE_UP     &msc SCRL_DOWN
+            &trans           &es LSHFT LG(Z)  &es LCTRL LG(X)  &el LALT LG(C)   &trans           &none            &none            &none            &mkp LCLK        &mmv MOVE_LEFT   &mmv MOVE_DOWN   &mmv MOVE_RIGHT
+            &trans           &trans           &trans           &mkp LCLK        &mkp RCLK                                          &none            &none            &none            &trans           &trans
             >;
 
             sensor-bindings = <&encoder_volume>;
         };
 
-        layer_6 {
+        layer_8 {
+            display-name = "CMD NUM";
+            // ⌘ + NUM のとき自動で有効。ショートカット用に通常の数字を送る(⌘1、⌘⇧4など)
+            bindings = <
+            &kp LALT       &kp N1         &kp N2         &kp N3         &kp N4         &kp N5         &kp N6         &kp N7         &kp N8         &kp N9         &kp N0         &kp RALT
+            &kp LCTRL      &trans         &trans         &trans         &trans         &trans         &kp EQUAL      &kp LS(EQUAL)  &kp MINUS      &trans         &trans         &kp RCTRL
+            &kp LSHFT      &trans         &trans         &trans         &trans         &trans         &trans         &trans         &trans         &trans         &trans         &kp RSHFT
+            &trans         &trans         &trans         &kp LSHFT      &trans                                       &trans         &trans         &trans         &trans         &trans
+            >;
+
+            sensor-bindings = <&encoder_scroll_v>;
+        };
+
+        layer_9 {
             display-name = "SYS";
-            // 左下を押している間。Bluetooth用(v6にはないが無線に必要)
-            // 右上=BT_CLR, BT0-3=hjkl相当の位置, エンコーダ=LED明るさ
+            // 左下を押している間。右上=ペアリング消去、右手中段=BT 0-3、エンコーダ=LED
             bindings = <
             &none         &none         &none         &none         &none         &none         &none         &none         &none         &none         &none         &bt BT_CLR
             &none         &none         &none         &none         &none         &none         &none         &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &none

@@ -6,6 +6,8 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: sekigon-gonnoc
       url-base: https://github.com/sekigon-gonnoc
+    - name: peppert-0
+      url-base: https://github.com/Peppert-0
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -13,5 +15,9 @@ manifest:
     - name: zmk-feature-non-lipo-battery-management
       remote: sekigon-gonnoc
       revision: main
+    # Plover HID (steno layer). Variant for ZMK v0.3, pinned.
+    - name: zmk-hid-io-plover-hid-moergo-compat
+      remote: peppert-0
+      revision: 3fbf572d82b3e6d8a1c69eff64edc712a4a52565
   self:
     path: config
