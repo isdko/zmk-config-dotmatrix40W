@@ -162,7 +162,7 @@
             #binding-cells = <0>;
             wait-ms = <0>;
             tap-ms = <10>;
-            bindings = <&macro_tap>, <&kp LANG1 &to 3>;
+            bindings = <&macro_tap>, <&kp LANG1 &to 8>;
         };
 
         // ん
@@ -184,10 +184,10 @@
             tap-ms = <0>;
             bindings =
                 <&macro_press>,
-                <&kp LGUI &mo 4>,
+                <&kp LGUI &mo 7>,
                 <&macro_pause_for_release>,
                 <&macro_release>,
-                <&mo 4 &kp LGUI>;
+                <&mo 7 &kp LGUI>;
         };
     };
 
@@ -205,7 +205,7 @@
             require-prior-idle-ms = <125>;
             key-positions = <3 4>;
             bindings = <&kp ESC>;
-            layers = <0 2 4>;
+            layers = <0 2 7>;
         };
 
         combo_tab {
@@ -213,7 +213,7 @@
             require-prior-idle-ms = <125>;
             key-positions = <15 16>;
             bindings = <&kp TAB>;
-            layers = <0 2 4>;
+            layers = <0 2 7>;
         };
 
         combo_shift_tab {
@@ -221,7 +221,7 @@
             require-prior-idle-ms = <125>;
             key-positions = <14 15>;
             bindings = <&kp LS(TAB)>;
-            layers = <0 2 4>;
+            layers = <0 2 7>;
         };
 
         combo_steno {
@@ -262,7 +262,7 @@
 &kp ESCAPE  &kp X      &kp W        &kp K                 &kp R             &kp F    &kp FSLH  &kp U              &kp O     &kp Y      &kp MINUS       &kp BACKSPACE
 &kp TAB     &kp H      &kp S        &kp T                 &kp N             &kp RET  &kp BSPC  &kp A              &kp E     &kp I      &ja_nn          &kp ENTER
 &kp LSHFT   &kp LSHFT  &kp LCTRL    &kp LALT              &kp LEFT_COMMAND  &kp V    &kp K     &kp RIGHT_COMMAND  &kp LALT  &kp LCTRL  &kp UP_ARROW    &kp RSHFT
-&mo 7       &mo 2      &cmd_qwerty  &tm LEFT_COMMAND RET  &mo 1                                &th 5 SPACE        &mo 6     &kp LEFT   &kp DOWN_ARROW  &kp RIGHT
+&mo 5       &mo 2      &cmd_qwerty  &tm LEFT_COMMAND RET  &mo 1                                &th 3 SPACE        &mo 4     &kp LEFT   &kp DOWN_ARROW  &kp RIGHT
             >;
 
             sensor-bindings = <&encoder_scroll_v>;
@@ -280,7 +280,7 @@
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
             >;
 
-            sensor-bindings = <&encoder_scroll_v>;
+            sensor-bindings = <&encoder_arrow_h>;
         };
 
         layer_2 {
@@ -290,41 +290,10 @@
             // 親指はかなレイヤーと同じ。cons.の位置だけ タップ=BS、長押し=Shift
 
             bindings = <
-&trans  &kp B   &kp L   &kp D           &kp W                     &kp Z  &kp SQT  &kp F  &kp O        &kp U    &kp J     &trans
-&trans  &kp N   &kp R   &kp T           &kp S                     &kp G  &kp Y    &kp H  &kp A        &kp E    &kp I     &trans
-&trans  &kp Q   &kp X   &kp M           &kp C                     &kp V  &kp K    &kp P  &kp COMMA    &kp DOT  &kp FSLH  &trans
-&trans  &trans  &trans  &trans          &tm LEFT_SHIFT BACKSPACE                  &trans  &trans      &trans   &trans    &trans
-            >;
-
-            sensor-bindings = <&encoder_scroll_v>;
-        };
-
-        layer_3 {
-            display-name = "STENO";
-
-            // Plover HID。S T P H * | * F P L T D / S K W R * | * R B G S Z / A O | E U
-            // 左親指の内側: タップ=英数へ戻る、長押し=NUM
-
-            bindings = <
-&kp ESC    &plv PLV_SL        &plv PLV_TL        &plv PLV_PL       &plv PLV_HL   &plv PLV_ST   &plv PLV_ST3  &plv PLV_FR  &plv PLV_PR  &plv PLV_LR  &plv PLV_TR  &plv PLV_DR
-&kp TAB    &plv PLV_SL2       &plv PLV_KL        &plv PLV_WL       &plv PLV_RL   &plv PLV_ST2  &plv PLV_ST4  &plv PLV_RR  &plv PLV_BR  &plv PLV_GR  &plv PLV_SR  &plv PLV_ZR
-&kp LSHFT  &es (LSHFT) LG(Z)  &es (LCTRL) LG(X)  &el (LALT) LG(C)  &kp LG(V)     &none         &kp LANG1     &none        &none        &none        &none        &none
-&trans     &none              &plv PLV_A         &plv PLV_O        &st_exit 5 0                              &th 6 BSPC   &plv PLV_E   &plv PLV_U   &none        &none
-            >;
-
-            sensor-bindings = <&encoder_scroll_v>;
-        };
-
-        layer_5 {
-            display-name = "CMD QWERTY";
-
-            // ⌘QWERTYキーを押している間。両端の列と親指の内側は CMD と同じ
-
-            bindings = <
-&kp LALT   &kp Q   &kp W   &kp E      &kp R     &kp T  &kp Y  &kp U    &kp I      &kp O    &kp P     &kp RALT
-&kp LCTRL  &kp A   &kp S   &kp D      &kp F     &kp G  &kp H  &kp J    &kp K      &kp L    &kp SEMI  &kp RCTRL
-&kp LSHFT  &kp Z   &kp X   &kp C      &kp V     &kp B  &kp N  &kp M    &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
-&trans     &trans  &trans  &kp LSHFT  &kp BSPC                &kp TAB  &trans     &trans   &kp RET   &kp ESC
+&trans  &kp B   &kp L   &kp D   &kp W                     &kp Z  &kp SQT  &kp F   &kp O      &kp U    &kp J     &trans
+&trans  &kp N   &kp R   &kp T   &kp S                     &kp G  &kp Y    &kp H   &kp A      &kp E    &kp I     &trans
+&trans  &kp Q   &kp X   &kp M   &kp C                     &kp V  &kp K    &kp P   &kp COMMA  &kp DOT  &kp FSLH  &trans
+&trans  &trans  &trans  &trans  &tm LEFT_SHIFT BACKSPACE                  &trans  &trans     &trans   &trans    &trans
             >;
 
             sensor-bindings = <&encoder_scroll_v>;
@@ -339,10 +308,10 @@
             // . , | _ ! ? : ;
 
             bindings = <
-&trans  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_N7    &kp KP_N8     &kp KP_N9        &kp KP_N0      &none
-&trans  &kp TILDE  &kp LT     &kp EQUAL  &kp GT     &kp PRCNT  &kp CARET  &kp KP_PLUS  &kp KP_MINUS  &kp KP_MULTIPLY  &kp KP_DIVIDE  &none
-&trans  &trans     &kp DOT    &kp COMMA  &trans     &none      &kp UNDER  &kp EXCL     &kp QMARK     &kp COLON        &kp SEMI       &none
-&trans  &trans     &kp LGUI  &trans     &kp SPACE                        &to 3        &trans        &kp LGUI        &trans         &trans
+&trans  &kp KP_N1  &kp KP_N2  &kp KP_N3         &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_N7    &kp KP_N8     &kp KP_N9        &kp KP_N0      &none
+&trans  &kp TILDE  &kp LT     &kp EQUAL         &kp GT     &kp PRCNT  &kp CARET  &kp KP_PLUS  &kp KP_MINUS  &kp KP_MULTIPLY  &kp KP_DIVIDE  &none
+&trans  &trans     &kp DOT    &kp COMMA         &trans     &none      &kp UNDER  &kp EXCL     &kp QMARK     &kp COLON        &kp SEMI       &none
+&trans  &trans     &trans     &kp LEFT_COMMAND  &kp SPACE                        &to 8        &trans        &kp LGUI         &trans         &trans
             >;
 
             sensor-bindings = <&encoder_scroll_h>;
@@ -357,10 +326,10 @@
             // - - クリック マウス左 マウス下 マウス右 / 左親指: 左クリック 右クリック
 
             bindings = <
-&trans  &kp HASH           &kp LBKT           &kp DQT           &kp RBKT   &none     &kp BSLH  &kp LBRC  &kp UP     &kp RBRC        &none           &msc SCRL_UP
-&trans  &kp AT             &kp LPAR           &kp SQT           &kp RPAR   &kp AMPS  &kp DLLR  &kp LEFT  &kp DOWN   &kp RIGHT       &mmv MOVE_UP    &msc SCRL_DOWN
-&trans  &es (LSHFT) LG(Z)  &es (LCTRL) LG(X)  &el (LALT) LG(C)  &trans     &none     &none     &none     &mkp LCLK  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT
-&trans  &trans             &trans             &mkp LCLK         &mkp RCLK                      &none     &none      &none           &trans          &trans
+&trans  &kp HASH           &kp LBKT           &kp DQT           &kp RBKT  &kp LS(BACKSLASH)  &kp BSLH  &kp LBRC  &kp UP     &kp RBRC        &none           &trans
+&trans  &kp AT             &kp LPAR           &kp SQT           &kp RPAR  &kp AMPS           &kp DLLR  &kp LEFT  &kp DOWN   &kp RIGHT       &mmv MOVE_UP    &trans
+&trans  &es (LSHFT) LG(Z)  &es (LCTRL) LG(X)  &el (LALT) LG(C)  &trans    &none              &none     &none     &mkp LCLK  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT
+&trans  &trans             &trans             &trans            &trans                                 &none     &none      &none           &trans          &trans
             >;
 
             sensor-bindings = <&encoder_volume>;
@@ -379,6 +348,37 @@
             >;
 
             sensor-bindings = <&encoder_backlight>;
+        };
+
+        layer_5 {
+            display-name = "CMD QWERTY";
+
+            // ⌘QWERTYキーを押している間。両端の列と親指の内側は CMD と同じ
+
+            bindings = <
+&kp LALT   &kp Q   &kp W   &kp E      &kp R     &kp T  &kp Y  &kp U    &kp I      &kp O    &kp P     &kp RALT
+&kp LCTRL  &kp A   &kp S   &kp D      &kp F     &kp G  &kp H  &kp J    &kp K      &kp L    &kp SEMI  &kp RCTRL
+&kp LSHFT  &kp Z   &kp X   &kp C      &kp V     &kp B  &kp N  &kp M    &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
+&trans     &trans  &trans  &kp LSHFT  &kp BSPC                &kp TAB  &trans     &trans   &kp RET   &kp ESC
+            >;
+
+            sensor-bindings = <&encoder_scroll_v>;
+        };
+
+        layer_3 {
+            display-name = "STENO";
+
+            // Plover HID。S T P H * | * F P L T D / S K W R * | * R B G S Z / A O | E U
+            // 左親指の内側: タップ=英数へ戻る、長押し=NUM
+
+            bindings = <
+&kp ESC    &plv PLV_SL        &plv PLV_TL        &plv PLV_PL       &plv PLV_HL   &plv PLV_ST   &plv PLV_ST3  &plv PLV_FR  &plv PLV_PR  &plv PLV_LR  &plv PLV_TR  &plv PLV_DR
+&kp TAB    &plv PLV_SL2       &plv PLV_KL        &plv PLV_WL       &plv PLV_RL   &plv PLV_ST2  &plv PLV_ST4  &plv PLV_RR  &plv PLV_BR  &plv PLV_GR  &plv PLV_SR  &plv PLV_ZR
+&kp LSHFT  &es (LSHFT) LG(Z)  &es (LCTRL) LG(X)  &el (LALT) LG(C)  &kp LG(V)     &none         &kp LANG1     &none        &none        &none        &none        &none
+&trans     &none              &plv PLV_A         &plv PLV_O        &st_exit 3 0                              &th 4 BSPC   &plv PLV_E   &plv PLV_U   &none        &none
+            >;
+
+            sensor-bindings = <&encoder_scroll_v>;
         };
     };
 };
